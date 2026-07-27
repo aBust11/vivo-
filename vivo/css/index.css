@@ -1,0 +1,285 @@
+ :root {
+   --vivo-blue: #1976d2;
+   --vivo-cyan: #00e5ff;
+   --vivo-purple: #7b1fa2;
+   --vivo-dark: #121212;
+   --vivo-card-bg: #1e1e1e;
+   --neon-glow: 0 0 10px rgba(0, 229, 255, 0.7),
+     0 0 20px rgba(0, 229, 255, 0.5),
+     0 0 30px rgba(0, 229, 255, 0.3);
+ }
+
+ body {
+   font-family: 'Montserrat', sans-serif;
+   background-color: var(--vivo-dark);
+   color: #fff;
+   overflow-x: hidden;
+ }
+
+body{
+  padding-bottom: 600px;
+}
+/* 导航栏制作 */
+.navbar{
+  background-color: rgba(18, 18, 18, 0.6)!important;
+  border-bottom:1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 15px 0;
+
+}
+.navbar .nav-link{
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 12px;
+  position: relative;
+
+}
+.icons a{
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.4rem;
+  padding: 0 10px;
+}
+/* 添加影子效果 */
+.navbar .nav-link:hover {
+  text-shadow: var(--neon-glow);
+
+}
+
+.navbar .nav-link:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(45deg, var(--vivo-cyan), var(--vivo-blue));
+  transition: all 0.3s;
+}
+.navbar .nav-link:hover:after {
+  width: 100%;
+}
+
+.icons a:hover {
+  text-shadow: var(--neon-glow);
+  color: var(--vivo-cyan);
+}
+.navbar-brand,.navbar-brand:hover {
+  font-size: 1.8rem;
+  font-weight: bold;
+  background: linear-gradient(45deg, var(--vivo-cyan), var(--vivo-blue));
+  /* 文字裁剪 */
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: var(--neon-glow);
+}
+
+
+
+
+
+
+/* 轮播图制作 */
+.banner {
+  mask-image: linear-gradient(rgb(0,0,0) 80%,rgba(0,0,0,0) 100%);
+  -webkit-mask-image: linear-gradient(rgb(0, 0, 0) 80%, rgba(0, 0, 0, 0) 100%);
+  height: 50vw;
+  width: 100%;
+}
+.banner .carousel-item img {
+  height: 50vw;
+  width: 100%;
+}
+.carousel-caption{
+  bottom: 2rem;
+}
+.carousel-indicators{
+  margin-bottom: -20px;
+}
+
+
+
+
+/* 热门产品模块 */
+.hot-product .info {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 卡片样式 */
+.card {
+  background-color: var(--vivo-card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  transition: all 0.3s;
+}
+
+/* 卡片悬停效果 */
+.card:hover {
+  transform: translateY(-10px);
+  border-color: var(--vivo-cyan);
+}
+
+.card .card-img{
+  padding: 30px;
+  background: #292929;
+  border-radius: 15px;
+}
+
+/* 图片动画效果 */
+.card .card-img img{
+  animation: move 5s ease-in-out infinite;
+}
+
+@keyframes move {
+  0% {
+      transform: translateY(0);
+  }
+  50% {
+      transform: translateY(-15px);
+  }
+  100% {
+      transform: translateY(0);
+  }
+}
+
+.card .card-title{
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.card .card-text{
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+}
+
+.card .price{
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--vivo-cyan);
+}
+
+.card-body .btn{
+  width: 100%;
+  background: none;
+  border: 2px solid var(--vivo-cyan);
+  color: var(--vivo-cyan);
+  padding: 10px 0;
+  border-radius: 30px;
+  transition: all 0.3s;
+  font-weight: 600;
+}
+
+.card-body .btn:hover {
+  box-shadow: var(--neon-glow);
+}
+
+
+
+
+
+
+
+
+/* 全局高度铺满视口 */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    /* 纵向弹性布局 */
+    display: flex;
+    flex-direction: column;
+}
+
+/* 主体内容容器：自动占满剩余高度，把页脚挤到底部 */
+.main-wrap {
+    flex: 1;
+}
+/* 页脚整体样式 */
+.vivo-footer {
+  background-color: #222630;
+  color: rgba(255,255,255,0.7);
+  padding: 50px 20px 20px;
+  font-size: 14px;
+
+
+}
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+/* 左侧多列导航 */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+.link-col h4 {
+  color: #fff;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+.link-col li {
+  margin-bottom: 10px;
+}
+
+/* 右侧联系方式 */
+.footer-contact {
+  min-width: 250px;
+}
+.contact-item {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.contact-item i {
+  font-size: 2
+}
+
+
+
+
+
+
+
+
+/*主题青色 */
+:root {
+  --vivo-blue: #00e6e6;
+}
+.text-vivo {
+  color: var(--vivo-blue) !important;
+}
+/* 卡片hover动效，鼠标上浮变色 */
+.tech-card {
+  transition: all 0.3s ease;
+  background-color: #111;
+}
+.tech-card:hover {
+  border-color: var(--vivo-blue);
+  transform: translateY(-6px);
+  box-shadow: 0 8px 24px rgba(0, 230, 230, 0.15);
+}
+
+
+
+
+
+
+
+
+.review-card {
+  background-color: #111;
+  transition: 0.3s;
+}
+.review-card:hover {
+  border-color: var(--vivo-blue);
+}
